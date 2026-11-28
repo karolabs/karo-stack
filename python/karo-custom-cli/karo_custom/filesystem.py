@@ -111,7 +111,7 @@ def review_repo(config: dict, apply_mode: bool) -> None:
     def action_dir(directory: Path) -> None:
         # check for existing dir
         if directory.is_dir():
-            log.debug(f"Found directory '{directory}'")
+            log.debug(f"Found dir  '{directory}'")
 
         # create new directory
         elif apply_mode:
@@ -159,12 +159,14 @@ def review_repo(config: dict, apply_mode: bool) -> None:
     file_count = 0
 
     # COMPOSE/
+    log.debug("'compose'")
     action_dir(COMPOSE_DIR)
 
     file_count += action_file(COMPOSE_DIR, "images")
 
     # GROUP/
     for stack_group, stacks in config["compose"].items():
+        log.debug(f"{stack_group=}")
         stack_group_dir = COMPOSE_DIR / stack_group
 
         action_dir(stack_group_dir)
@@ -174,6 +176,7 @@ def review_repo(config: dict, apply_mode: bool) -> None:
 
         # STACK/
         for stack in stacks:
+            log.debug(f"{stack=}")
             stack_dir = stack_group_dir / stack
 
             action_dir(stack_dir)
