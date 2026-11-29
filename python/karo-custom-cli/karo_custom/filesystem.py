@@ -14,6 +14,8 @@ log = logging.getLogger(__name__)
 def review_repo(config: dict, apply_mode: bool) -> None:
     """Certify repository's contents against defined config values."""
 
+    DOCS_CONFIG_FILE = Path("./zensical.toml")
+
     COMPOSE_DIR = Path("compose")
     TEMPLATES_DIR = resources.files("karo_custom") / "templates"
 
@@ -158,6 +160,13 @@ def review_repo(config: dict, apply_mode: bool) -> None:
 
     file_count = 0
 
+    docs_enabled = DOCS_CONFIG_FILE.exists()
+
+    if docs_enabled:
+        log.debug(f"Found '{DOCS_CONFIG_FILE}'")
+    else:
+        log.debug(f"Unable to find '{DOCS_CONFIG_FILE}', docs disabled")
+
     # COMPOSE/
     log.debug("'compose'")
     action_dir(COMPOSE_DIR)
@@ -172,7 +181,8 @@ def review_repo(config: dict, apply_mode: bool) -> None:
         action_dir(stack_group_dir)
 
         file_count += action_file(stack_group_dir, "group")
-        file_count += action_file(stack_group_dir, "group_index")
+        if docs_enabled:
+            file_count += action_file(stack_group_dir, "group_index")
 
         # STACK/
         for stack in stacks:
@@ -183,7 +193,8 @@ def review_repo(config: dict, apply_mode: bool) -> None:
 
             file_count += action_file(stack_dir, "compose")
             file_count += action_file(stack_dir, "stack")
-            file_count += action_file(stack_dir, "stack_index")
+            if docs_enabled:
+                file_count += action_file(stack_dir, "stack_index")
 
     # log summary
     state = "Changed" if apply_mode else "Missing"
