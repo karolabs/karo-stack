@@ -48,17 +48,17 @@ services:
     image: {{ stack_vars.foobar.image }}
     container_name: foobar
     restart: {{ karo_compose_restart_policy }}
+    init: true
+
     ## security
-    # user: 1000:1000
-    # tty: false
-    # stdin_open: false
-    # read_only: true
-    # security_opt:
-    #   - no-new-privileges:true
-    # tmpfs:
-    #   - /tmp:rw,noexec,nosuid,nodev
-    # cap_drop:
-    #   - ALL
+    user: 1000:1000
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    # cap_add: []
+    read_only: true
+    # tmpfs: []
+
+    ## config
     networks:
       - egress_foobar
       - frontend
@@ -133,8 +133,8 @@ secrets:
 ??? info "UID 1000"
 
     Unlike rootful Docker, when a rootless Docker container uses UID 1000, it's not using the host user 1000 (karo).
-    Instead, the user running the Docker daemon (dockeruser) has been assigned a [subordinate user ID range](https://docs.docker.com/engine/security/userns-remap/) (dockeruser:165536:65536).
-    So user 1000 for the container is one of these unprivileged subordinate users.
+    Instead, the user running the Docker daemon (dockeruser) has been assigned a [subordinate user ID range](https://docs.docker.com/engine/security/rootless/) (dockeruser:165536:65536).
+    User 1000 inside the container is an unprivileged subordinate user on the host.
 
     ``` sh { .no-copy }
     $ stat /home/dockeruser/.local/share/docker/volumes/pocketid_data/_data
