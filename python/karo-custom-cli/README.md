@@ -27,7 +27,12 @@ Recommended to use `pipx`.
 
 Simply run the install command and supply a path to this directory.
 
-`pipx install --editable --force ./python/karo-custom-cli/`
+``` sh
+pipx install --editable --force ./python/karo-custom-cli/
+```
+
+> [!NOTE]
+> Run during development:  `python -m karo_custom --debug`
 
 ## Usage
 
