@@ -19,13 +19,20 @@ Can be used by both brand new and existing repositories.
 - `--apply` will create the necessary file structure defined by `karo-custom.toml`,
   and update any existing `group.yml` files.
 
+- Creates documentation files when a `zensical.toml` file is present.
+
 ## Install
 
 Recommended to use `pipx`.
 
 Simply run the install command and supply a path to this directory.
 
-`pipx install --editable --force ./python/karo-custom-cli/`
+``` sh
+pipx install --editable --force ./python/karo-custom-cli/
+```
+
+> [!NOTE]
+> Run during development:  `python -m karo_custom --debug`
 
 ## Usage
 
