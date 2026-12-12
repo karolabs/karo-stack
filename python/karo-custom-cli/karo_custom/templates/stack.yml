@@ -9,7 +9,7 @@
 
 ${group}_${stack}_enabled: false
 
-${group}_${stack}_stack_defaults:
+${group}_${stack}_stack_defaults: # -8<- [start:docs]
   ${stack}:
     image: "{{ ${username}_${stack}_image }}"
     domain: "${stack}.{{ karo_compose_root_domain }}"
