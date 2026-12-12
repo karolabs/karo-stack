@@ -94,7 +94,7 @@ the relevant commands to update the different parts of your system.
     === "Latest"
 
         ``` sh
-        # upgrade karo-stack to latest
+        # upgrade karo-stack repo to latest
         cd /srv/karo
         git pull origin main
         ```
@@ -102,22 +102,32 @@ the relevant commands to update the different parts of your system.
     === "Specific version"
 
         ``` bash
-        # set karo-stack version
+        # set desired karo-stack version
         KAROSTACK_VERSION=v3.0.0
         ```
 
         ``` sh
-        # checkout karo-stack version
+        # checkout specific karo-stack version
         cd /srv/karo
         git fetch origin tag ${KAROSTACK_VERSION}
         git checkout ${KAROSTACK_VERSION}
         ```
+
+    ``` sh
+    # run the playbook to apply changes
+    just install all homeserver
+    ```
 
 -   Custom repos
 
     !!! info
 
         An update helper for custom repos will be implemented
-        in a future release. For now, adapt the steps above
-        for each git repo inside the repos directory
-        (e.g. `/srv/karo/repos/karolabs`).
+        in a future release. For now, simply run git pull
+        for each custom repo inside the repos directory.
+
+        ``` sh
+        # upgrade karolabs karo-custom repo
+        cd /srv/karo/repos/karolabs
+        git pull origin main
+        ```
