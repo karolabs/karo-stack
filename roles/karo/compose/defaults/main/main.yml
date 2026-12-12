@@ -23,6 +23,8 @@ karo_compose_root_domain: example.com
 
 karo_compose_oidc_provider_name: PocketID
 
+karo_compose_oidc_admin_email: "name@example.com"
+
 karo_compose_oidc_admin_group: admin
 
 karo_compose_oidc_subdomain: auth

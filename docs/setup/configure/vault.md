@@ -124,10 +124,15 @@ With the password set, you can now create an Ansible vault file encrypted by you
 
     karo_compose_timezone: "Europe/London" # utctime.info/timezone
 
+    # karo_compose_oidc_provider_name: PocketID
+    karo_compose_oidc_admin_email: "name@example.com"
+    # karo_compose_oidc_admin_group: admin
+    # karo_compose_oidc_subdomain: auth
+
     ## docker will start stack groups in this order
     ## docker will stop stack groups in reverse order
-    # karo_compose_stack_groups:
-    #   - example_group
+    karo_compose_stack_groups:
+      - example_group
 
     # [custom]
     ```
