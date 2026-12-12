@@ -25,6 +25,18 @@ from `custom` to `repos`.
 mv /srv/karo/custom/ /srv/karo/repos/
 ```
 
+### Update karo-custom repos
+
+The expected structure of karo-custom repos has changed.
+You must [update your custom repos](maintenance.md#repository-upgrades).
+
+### Add new variables
+
+New variables have been added which you can find inside the
+[vault file example](../setup/configure/vault.md#create-your-vault).
+
+Of the new variables, it's recommended you define `karo_compose_oidc_admin_email`.
+
 ## v3.0.0
 
 ### Remove your fork
