@@ -92,6 +92,9 @@ nav = [
 
 extra_css = ["assets/stylesheets/extra.css"]
 
+[project.plugins.git-revision-date-localized]
+type = "timeago"
+
 [project.plugins.minify]
 minify_html = true
 
